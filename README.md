@@ -42,3 +42,10 @@ using Nginx and built a monitoring and alerting setup.
 - Publish custom website health metrics to CloudWatch.
 - Add more monitoring and troubleshooting tests.
 - Improve documentation and architecture diagrams.
+## Screenshots
+
+### EC2 Hosted Website
+![EC2 Website](screenshots/ec2-website.png)
+
+### CloudWatch Monitoring Dashboard
+![CloudWatch Dashboard](screenshots/cloudwatch-dashboard.png)
