@@ -43,3 +43,22 @@ SNS Topic
     |
     v
 Email Notification
+# AWS Website Deployment and Monitoring Architecture
+```mermaid
+flowchart TD
+    A[User / Browser] -->|HTTP Port 80| B[EC2 Ubuntu Server]
+    B --> C[Nginx Web Server]
+    C --> D[Portfolio Website]
+
+    E[Cron Scheduler] -->|Every 5 Minutes| F[Bash Health Check]
+    F --> G[Check Nginx Status]
+    F --> H[Check Website HTTP Status]
+    G --> I[Monitoring Log]
+    H --> I
+
+    B -->|CPU Metrics| J[Amazon CloudWatch]
+    J --> K{CPU Greater Than 80%?}
+    K -->|Yes| L[Amazon SNS]
+    L --> M[Email Notification]
+    K -->|No| N[No Alert]
+```
